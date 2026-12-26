@@ -1,0 +1,9 @@
+diff --git a/calc.py b/calc.py
+--- a/calc.py
++++ b/calc.py
+@@ -1,4 +1,4 @@
+-def add(a, b):
+-    """Add two numbers."""
++def add(a, b, rounding=None):
++    """Add two numbers, optionally rounding the result."""
+     total = a + b
