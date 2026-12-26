@@ -1,0 +1,395 @@
+{
+  "drafter": "template (offline, extractive \u2014 not an LLM)",
+  "symbols_changed": [
+    {
+      "name": "login_with_supabase",
+      "qualname": "login_with_supabase",
+      "kind": "function",
+      "params": [
+        "email",
+        "password"
+      ],
+      "signature": "login_with_supabase(email, password)",
+      "docstring": "Sign in via Supabase Auth, then read this user's role from `profiles`.\n\nA new client is created per login on purpose. Do NOT cache/share it with\n@st.cache_resource: the client holds the signed-in user's session token,\nand a shared one would leak sessions between users.",
+      "lineno": 117,
+      "file": "app.py",
+      "end_lineno": 149,
+      "header_end": 123,
+      "change": "changed"
+    },
+    {
+      "name": "clear_user_session",
+      "qualname": "clear_user_session",
+      "kind": "function",
+      "params": [],
+      "signature": "clear_user_session()",
+      "docstring": "Wipe everything tied to the previous user (chat history, caches, audit)\nso the next person who signs in on this browser session sees nothing.",
+      "lineno": 152,
+      "file": "app.py",
+      "end_lineno": 156,
+      "header_end": 154,
+      "change": "changed"
+    },
+    {
+      "name": "require_login",
+      "qualname": "require_login",
+      "kind": "function",
+      "params": [],
+      "signature": "require_login()",
+      "docstring": "",
+      "lineno": 159,
+      "file": "app.py",
+      "end_lineno": 184,
+      "header_end": 159,
+      "change": "changed"
+    },
+    {
+      "name": "render_user_badge",
+      "qualname": "render_user_badge",
+      "kind": "function",
+      "params": [],
+      "signature": "render_user_badge()",
+      "docstring": "",
+      "lineno": 187,
+      "file": "app.py",
+      "end_lineno": 200,
+      "header_end": 187,
+      "change": "changed"
+    },
+    {
+      "name": "make_rbac_filter",
+      "qualname": "make_rbac_filter",
+      "kind": "function",
+      "params": [
+        "role"
+      ],
+      "signature": "make_rbac_filter(role)",
+      "docstring": "",
+      "lineno": 203,
+      "file": "app.py",
+      "end_lineno": 213,
+      "header_end": 203,
+      "change": "changed"
+    },
+    {
+      "name": "_filter",
+      "qualname": "make_rbac_filter._filter",
+      "kind": "function",
+      "params": [
+        "metadata"
+      ],
+      "signature": "_filter(metadata)",
+      "docstring": "",
+      "lineno": 208,
+      "file": "app.py",
+      "end_lineno": 211,
+      "header_end": 208,
+      "change": "changed"
+    },
+    {
+      "name": "rbac_retrieve",
+      "qualname": "rbac_retrieve",
+      "kind": "function",
+      "params": [
+        "vector_store",
+        "query",
+        "role",
+        "k=5",
+        "fetch_k=20"
+      ],
+      "signature": "rbac_retrieve(vector_store, query, role, k=5, fetch_k=20)",
+      "docstring": "",
+      "lineno": 216,
+      "file": "app.py",
+      "end_lineno": 227,
+      "header_end": 216,
+      "change": "changed"
+    },
+    {
+      "name": "split_into_paragraphs",
+      "qualname": "split_into_paragraphs",
+      "kind": "function",
+      "params": [
+        "text"
+      ],
+      "signature": "split_into_paragraphs(text)",
+      "docstring": "Blank-line-separated blocks. Each becomes its own classification\nunit, so unrelated content never gets merged into one department\ndecision just because pdfplumber's linear extraction put them close\ntogether on the page.",
+      "lineno": 264,
+      "file": "app.py",
+      "end_lineno": 275,
+      "header_end": 268,
+      "change": "changed"
+    },
+    {
+      "name": "classify_department_keywords",
+      "qualname": "classify_department_keywords",
+      "kind": "function",
+      "params": [
+        "text"
+      ],
+      "signature": "classify_department_keywords(text)",
+      "docstring": "Fast, free, local. Returns None if genuinely ambiguous. Requires a\nclear win (>=3 hits, at least double the runner-up) so a couple of\nincidental word matches can't flip the classification.",
+      "lineno": 278,
+      "file": "app.py",
+      "end_lineno": 295,
+      "header_end": 281,
+      "change": "changed"
+    },
+    {
+      "name": "classify_department_llm",
+      "qualname": "classify_department_llm",
+      "kind": "function",
+      "params": [
+        "llm",
+        "text"
+      ],
+      "signature": "classify_department_llm(llm, text)",
+      "docstring": "Slow, costs a call -- only used when the keyword pass is ambiguous\nand use_llm_fallback is enabled.",
+      "lineno": 298,
+      "file": "app.py",
+      "end_lineno": 309,
+      "header_end": 300,
+      "change": "changed"
+    },
+    {
+      "name": "classify_department",
+      "qualname": "classify_department",
+      "kind": "function",
+      "params": [
+        "text",
+        "uploader_department",
+        "llm=None",
+        "use_llm_fallback=False"
+      ],
+      "signature": "classify_department(text, uploader_department, llm=None, use_llm_fallback=False)",
+      "docstring": "Precedence: keyword match > LLM fallback (if enabled) > uploader's\nown department as a floor (not an override) > \"general\".",
+      "lineno": 312,
+      "file": "app.py",
+      "end_lineno": 323,
+      "header_end": 315,
+      "change": "changed"
+    },
+    {
+      "name": "extract_text_excluding_tables",
+      "qualname": "extract_text_excluding_tables",
+      "kind": "function",
+      "params": [
+        "plumber_page"
+      ],
+      "signature": "extract_text_excluding_tables(plumber_page)",
+      "docstring": "Plain body text ONLY -- table cells are excluded so they can never\nbleed into a neighboring paragraph with no separator (e.g. a row like\n'...35.7%' running straight into the next row/paragraph as one\nstring). Tables are captured separately via extract_tables().",
+      "lineno": 326,
+      "file": "app.py",
+      "end_lineno": 351,
+      "header_end": 330,
+      "change": "changed"
+    },
+    {
+      "name": "_is_in_bbox",
+      "qualname": "extract_text_excluding_tables._is_in_bbox",
+      "kind": "function",
+      "params": [
+        "obj",
+        "bbox"
+      ],
+      "signature": "_is_in_bbox(obj, bbox)",
+      "docstring": "",
+      "lineno": 341,
+      "file": "app.py",
+      "end_lineno": 345,
+      "header_end": 341,
+      "change": "changed"
+    },
+    {
+      "name": "_outside_all_tables",
+      "qualname": "extract_text_excluding_tables._outside_all_tables",
+      "kind": "function",
+      "params": [
+        "obj"
+      ],
+      "signature": "_outside_all_tables(obj)",
+      "docstring": "",
+      "lineno": 347,
+      "file": "app.py",
+      "end_lineno": 348,
+      "header_end": 347,
+      "change": "changed"
+    },
+    {
+      "name": "page_has_visuals",
+      "qualname": "page_has_visuals",
+      "kind": "function",
+      "params": [
+        "page"
+      ],
+      "signature": "page_has_visuals(page)",
+      "docstring": "",
+      "lineno": 356,
+      "file": "app.py",
+      "end_lineno": 359,
+      "header_end": 356,
+      "change": "changed"
+    },
+    {
+      "name": "render_page_png",
+      "qualname": "render_page_png",
+      "kind": "function",
+      "params": [
+        "page",
+        "dpi=RENDER_DPI"
+      ],
+      "signature": "render_page_png(page, dpi=RENDER_DPI)",
+      "docstring": "",
+      "lineno": 362,
+      "file": "app.py",
+      "end_lineno": 363,
+      "header_end": 362,
+      "change": "changed"
+    },
+    {
+      "name": "tables_to_markdown",
+      "qualname": "tables_to_markdown",
+      "kind": "function",
+      "params": [
+        "plumber_page"
+      ],
+      "signature": "tables_to_markdown(plumber_page)",
+      "docstring": "",
+      "lineno": 366,
+      "file": "app.py",
+      "end_lineno": 383,
+      "header_end": 366,
+      "change": "changed"
+    },
+    {
+      "name": "describe_figures",
+      "qualname": "describe_figures",
+      "kind": "function",
+      "params": [
+        "vision_llm",
+        "png_bytes",
+        "max_retries=4"
+      ],
+      "signature": "describe_figures(vision_llm, png_bytes, max_retries=4)",
+      "docstring": "",
+      "lineno": 389,
+      "file": "app.py",
+      "end_lineno": 430,
+      "header_end": 389,
+      "change": "changed"
+    },
+    {
+      "name": "build_vector_store",
+      "qualname": "build_vector_store",
+      "kind": "function",
+      "params": [
+        "cache_key",
+        "file_bytes",
+        "use_vision",
+        "uploader_department",
+        "access_level",
+        "use_llm_dept_fallback=False"
+      ],
+      "signature": "build_vector_store(cache_key, file_bytes, use_vision, uploader_department, access_level, use_llm_dept_fallback=False)",
+      "docstring": "Builds the FAISS index. Every chunk -- text, table, and figure alike --\nis tagged with a department detected from ITS OWN CONTENT, classified\nper-paragraph (for text) or per-table/per-figure-description, not\nblindly stamped with the uploader's department.",
+      "lineno": 434,
+      "file": "app.py",
+      "end_lineno": 532,
+      "header_end": 440,
+      "change": "changed"
+    },
+    {
+      "name": "normalize_question",
+      "qualname": "normalize_question",
+      "kind": "function",
+      "params": [
+        "q"
+      ],
+      "signature": "normalize_question(q)",
+      "docstring": "",
+      "lineno": 537,
+      "file": "app.py",
+      "end_lineno": 540,
+      "header_end": 537,
+      "change": "changed"
+    },
+    {
+      "name": "format_docs",
+      "qualname": "format_docs",
+      "kind": "function",
+      "params": [
+        "docs"
+      ],
+      "signature": "format_docs(docs)",
+      "docstring": "",
+      "lineno": 543,
+      "file": "app.py",
+      "end_lineno": 544,
+      "header_end": 543,
+      "change": "changed"
+    },
+    {
+      "name": "format_history",
+      "qualname": "format_history",
+      "kind": "function",
+      "params": [
+        "messages_key"
+      ],
+      "signature": "format_history(messages_key)",
+      "docstring": "",
+      "lineno": 547,
+      "file": "app.py",
+      "end_lineno": 553,
+      "header_end": 547,
+      "change": "changed"
+    },
+    {
+      "name": "run_chatbot_ui",
+      "qualname": "run_chatbot_ui",
+      "kind": "function",
+      "params": [
+        "messages_key",
+        "uploader_label",
+        "header",
+        "caption",
+        "department",
+        "allow_exec_tagging=False"
+      ],
+      "signature": "run_chatbot_ui(messages_key, uploader_label, header, caption, department, allow_exec_tagging=False)",
+      "docstring": "`department` here is the UPLOADER's department -- used only as a floor\nfor ambiguous paragraphs, not a blanket tag. Real tagging happens inside\nbuild_vector_store via per-paragraph content classification.",
+      "lineno": 556,
+      "file": "app.py",
+      "end_lineno": 738,
+      "header_end": 560,
+      "change": "changed"
+    },
+    {
+      "name": "render_landing",
+      "qualname": "render_landing",
+      "kind": "function",
+      "params": [],
+      "signature": "render_landing()",
+      "docstring": "",
+      "lineno": 743,
+      "file": "app.py",
+      "end_lineno": 763,
+      "header_end": 744,
+      "change": "changed"
+    },
+    {
+      "name": "render_dept_chatbot",
+      "qualname": "render_dept_chatbot",
+      "kind": "function",
+      "params": [],
+      "signature": "render_dept_chatbot()",
+      "docstring": "",
+      "lineno": 766,
+      "file": "app.py",
+      "end_lineno": 805,
+      "header_end": 766,
+      "change": "changed"
+    }
+  ],
+  "files": [],
+  "latency_ms": 38.69
+}
