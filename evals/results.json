@@ -1,0 +1,405 @@
+{
+  "metrics": {
+    "cases": 30,
+    "section_detection_accuracy_pct": 100.0,
+    "section_correct": 30,
+    "claims_verified": 30,
+    "claims_flagged": 0,
+    "claim_verification_pass_rate_pct": 100.0,
+    "hallucinated_claims_published": 0,
+    "latency_mean_ms": 0.94,
+    "latency_p95_ms": 2.18
+  },
+  "cases": [
+    {
+      "kind": "add_param",
+      "target": "fetch_user",
+      "expected_section": "fetch_user",
+      "predicted_sections": [
+        "fetch_user"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 2.18
+    },
+    {
+      "kind": "rename_param",
+      "target": "delete_user",
+      "expected_section": "delete_user",
+      "predicted_sections": [
+        "delete_user"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.21
+    },
+    {
+      "kind": "change_default",
+      "target": "list_users",
+      "expected_section": "list_users",
+      "predicted_sections": [
+        "list_users"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.08
+    },
+    {
+      "kind": "docstring",
+      "target": "fetch_user",
+      "expected_section": "fetch_user",
+      "predicted_sections": [
+        "fetch_user"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.8
+    },
+    {
+      "kind": "remove",
+      "target": "delete_user",
+      "expected_section": "delete_user",
+      "predicted_sections": [
+        "delete_user"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.65
+    },
+    {
+      "kind": "add_function",
+      "target": "list_users",
+      "expected_section": "list_users",
+      "predicted_sections": [
+        "list_users"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.77
+    },
+    {
+      "kind": "add_param",
+      "target": "parse_json",
+      "expected_section": "parse_json",
+      "predicted_sections": [
+        "parse_json"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.08
+    },
+    {
+      "kind": "rename_param",
+      "target": "write_report",
+      "expected_section": "write_report",
+      "predicted_sections": [
+        "write_report"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.93
+    },
+    {
+      "kind": "change_default",
+      "target": "parse_csv",
+      "expected_section": "parse_csv",
+      "predicted_sections": [
+        "parse_csv"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.11
+    },
+    {
+      "kind": "docstring",
+      "target": "parse_json",
+      "expected_section": "parse_json",
+      "predicted_sections": [
+        "parse_json"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.77
+    },
+    {
+      "kind": "remove",
+      "target": "write_report",
+      "expected_section": "write_report",
+      "predicted_sections": [
+        "write_report"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.62
+    },
+    {
+      "kind": "add_function",
+      "target": "parse_csv",
+      "expected_section": "parse_csv",
+      "predicted_sections": [
+        "parse_csv"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.75
+    },
+    {
+      "kind": "add_param",
+      "target": "send_push",
+      "expected_section": "send_push",
+      "predicted_sections": [
+        "send_push"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 2.27
+    },
+    {
+      "kind": "rename_param",
+      "target": "send_email",
+      "expected_section": "send_email",
+      "predicted_sections": [
+        "send_email"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.97
+    },
+    {
+      "kind": "change_default",
+      "target": "send_sms",
+      "expected_section": "send_sms",
+      "predicted_sections": [
+        "send_sms"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.01
+    },
+    {
+      "kind": "docstring",
+      "target": "send_push",
+      "expected_section": "send_push",
+      "predicted_sections": [
+        "send_push"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.69
+    },
+    {
+      "kind": "remove",
+      "target": "send_email",
+      "expected_section": "send_email",
+      "predicted_sections": [
+        "send_email"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.63
+    },
+    {
+      "kind": "add_function",
+      "target": "send_sms",
+      "expected_section": "send_sms",
+      "predicted_sections": [
+        "send_sms"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.75
+    },
+    {
+      "kind": "add_param",
+      "target": "get_price",
+      "expected_section": "get_price",
+      "predicted_sections": [
+        "get_price"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.01
+    },
+    {
+      "kind": "rename_param",
+      "target": "get_stock",
+      "expected_section": "get_stock",
+      "predicted_sections": [
+        "get_stock"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.96
+    },
+    {
+      "kind": "change_default",
+      "target": "apply_discount",
+      "expected_section": "apply_discount",
+      "predicted_sections": [
+        "apply_discount"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.98
+    },
+    {
+      "kind": "docstring",
+      "target": "get_price",
+      "expected_section": "get_price",
+      "predicted_sections": [
+        "get_price"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.7
+    },
+    {
+      "kind": "remove",
+      "target": "get_stock",
+      "expected_section": "get_stock",
+      "predicted_sections": [
+        "get_stock"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.59
+    },
+    {
+      "kind": "add_function",
+      "target": "apply_discount",
+      "expected_section": "apply_discount",
+      "predicted_sections": [
+        "apply_discount"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.69
+    },
+    {
+      "kind": "add_param",
+      "target": "evaluate_model",
+      "expected_section": "evaluate_model",
+      "predicted_sections": [
+        "evaluate_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.08
+    },
+    {
+      "kind": "rename_param",
+      "target": "save_model",
+      "expected_section": "save_model",
+      "predicted_sections": [
+        "save_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.98
+    },
+    {
+      "kind": "change_default",
+      "target": "train_model",
+      "expected_section": "train_model",
+      "predicted_sections": [
+        "train_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 1.02
+    },
+    {
+      "kind": "docstring",
+      "target": "evaluate_model",
+      "expected_section": "evaluate_model",
+      "predicted_sections": [
+        "evaluate_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.7
+    },
+    {
+      "kind": "remove",
+      "target": "save_model",
+      "expected_section": "save_model",
+      "predicted_sections": [
+        "save_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.6
+    },
+    {
+      "kind": "add_function",
+      "target": "train_model",
+      "expected_section": "train_model",
+      "predicted_sections": [
+        "train_model"
+      ],
+      "section_correct": true,
+      "claims_verified": 1,
+      "claims_flagged": 0,
+      "hallucinated_published": 0,
+      "latency_ms": 0.76
+    }
+  ]
+}
